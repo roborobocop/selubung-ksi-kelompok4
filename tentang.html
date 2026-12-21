@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; form-action 'none'; base-uri 'none'">
+  <title>Cara Kerja | Selubung</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <svg class="wave" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180C110 170 190 150 250 95S340 5 400 10V180Z"/><path d="M60 180C170 165 260 90 400 105V180Z"/></svg>
+    <img src="img/logo.png" alt="Logo Selubung">
+    <div><h1>Selubung</h1><p>Samarkan nama, NIM, dan nomor telepon</p></div>
+  </header>
+
+    <section class="card"><h2>Alur sistem</h2>
+      <ol><li>Pengguna memasukkan teks.</li><li>Sistem memeriksa input kosong.</li><li>Isian berlabel divalidasi; yang tidak sesuai ditolak tanpa hasil.</li><li>Regex mencari nama, nomor telepon, lalu NIM/NPM.</li><li>Huruf nama dan digit tengah diganti tanda *.</li><li>Hasil dipindai ulang; angka 9 digit atau lebih yang tidak dikenali memicu peringatan.</li><li>Hasil dan jumlah temuan ditampilkan. Jika opsi dipilih dan tidak ada peringatan, teks asli dihapus dari layar.</li></ol>
+    </section>
+    <section class="card"><h2>Pola regex</h2>
+      <p><b>Nama</b> (isian setelah "Nama:", hanya huruf)</p><pre id="regexName"></pre>
+      <p><b>Nomor telepon</b> (HP dan WA sama: 10-13 digit jika diawali 08; awalan 62 atau +62 juga dikenali; pemisah boleh spasi, titik, strip, atau kurung)</p><pre id="regexPhone"></pre>
+      <p><b>NIM/NPM</b> (tepat 11 digit berdiri sendiri)</p><pre id="regexNim"></pre>
+      <p><b>Angka sisa</b> (9 digit atau lebih yang masih ada setelah penyamaran, hanya untuk peringatan)</p><pre id="regexSisa"></pre>
+    </section>
+    <section class="card"><h2>Aturan penyamaran</h2>
+      <table><tr><th>Jenis</th><th>Digit yang terlihat</th><th>Contoh</th></tr>
+      <tr><td>Nama</td><td>Huruf pertama tiap kata</td><td>B*** A**** P*******</td></tr>
+      <tr><td>Telepon</td><td>Diubah ke +62, lalu 4 awal dan 2 akhir</td><td>081234567890 menjadi +6281*******90</td></tr>
+      <tr><td>NIM/NPM</td><td>2 awal, 2 akhir</td><td>99*******01</td></tr></table>
+    </section>
+    <section class="card"><h2>Keterbatasan</h2>
+      <ul><li>Angka 11 digit lain (misalnya nomor pesanan) dianggap NIM.</li><li>Nama tanpa label "Nama:", alamat, dan NIK tidak dideteksi. NIK 16 digit hanya memicu peringatan angka sisa.</li><li>Nomor dengan garis miring (misalnya 0812/3456/7890) tidak disamarkan, hanya diberi peringatan angka sisa. Bentuk "+62 (0)812" tersamarkan, tetapi awalan +62 tampil dua kali di hasil.</li><li>Angka berpola 08 yang dipisah spasi (misalnya "08 12 2025 10 30 40") bisa terbaca sebagai nomor telepon.</li><li>Peringatan angka sisa juga bisa muncul untuk angka biasa, misalnya nominal uang "1.500.000.000".</li><li>Kata "dan", "serta", atau "&amp;" tepat sebelum label berikutnya dianggap kata sambung, bukan bagian nama.</li><li>Penyamaran bukan enkripsi: data asli tetap ada di sumbernya.</li></ul>
+    </section>
+    <a class="more" href="index.html">Kembali</a>
+    <a class="more" href="uji.html">Hasil uji otomatis</a>
+</main>
+<script src="js/masking.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

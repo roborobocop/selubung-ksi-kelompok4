@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; form-action 'none'; base-uri 'none'">
+  <title>Hasil Uji | Selubung</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app wide">
+  <header>
+    <svg class="wave" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180C110 170 190 150 250 95S340 5 400 10V180Z"/><path d="M60 180C170 165 260 90 400 105V180Z"/></svg>
+    <img src="img/logo.png" alt="Logo Selubung">
+    <div><h1>Selubung</h1><p>Hasil uji otomatis</p></div>
+  </header>
+
+    <section class="card"><h2>Ringkasan</h2>
+      <p id="ringkas" role="status"></p>
+      <p>Setiap kasus dijalankan langsung lewat fungsi penyamaran yang sama dengan aplikasi, lalu hasilnya dibandingkan dengan hasil yang diharapkan. Muat ulang halaman untuk menjalankan ulang.</p>
+      <ul><li><b>Normal</b>: data valid pada kondisi biasa, termasuk batas panjang nomor telepon.</li><li><b>Bermasalah</b>: isian yang salah harus ditolak tanpa menghasilkan teks.</li><li><b>Setelah kontrol</b>: kasus yang sebelumnya lolos tanpa disamarkan, dan peringatan angka sisa.</li></ul>
+    </section>
+    <section class="card"><h2>Kasus uji</h2>
+      <div class="scroll">
+        <table class="uji">
+          <thead><tr><th>No</th><th>Jenis</th><th>Kasus</th><th>Masukan</th><th>Diharapkan</th><th>Hasil</th><th>Status</th></tr></thead>
+          <tbody id="baris"></tbody>
+        </table>
+      </div>
+    </section>
+    <a class="more" href="index.html">Kembali</a>
+    <a class="more" href="tentang.html">Cara kerja</a>
+</main>
+<script src="js/masking.js"></script>
+<script src="js/uji.js"></script>
+</body>
+</html>

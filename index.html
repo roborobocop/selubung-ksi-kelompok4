@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; form-action 'none'; base-uri 'none'">
+  <title>Selubung</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <svg class="wave" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180C110 170 190 150 250 95S340 5 400 10V180Z"/><path d="M60 180C170 165 260 90 400 105V180Z"/></svg>
+    <img src="img/logo.png" alt="Logo Selubung">
+    <div><h1>Selubung</h1><p>Samarkan nama, NIM, dan nomor telepon</p></div>
+  </header>
+
+  <textarea id="input" aria-label="Teks asli" placeholder="Masukkan teks di sini..." autocomplete="off" spellcheck="false"></textarea>
+  <div class="tools">
+    <button id="sample" class="chip blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM14 3v5h5"/></svg>Pakai contoh</button>
+    <button id="clear" class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>Hapus</button>
+  </div>
+  <label class="opt"><input type="checkbox" id="wipe"><span>Hapus teks asli dari layar setelah disamarkan</span></label>
+  <button id="mask" class="primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 15 9M18 3v5M15.5 5.500h5M10 3v3M8.500 4.500h3M20 12v3M18.500 13.500h3"/></svg>SAMARKAN</button>
+  <p id="status" role="status"></p>
+  <section class="result">
+    <h2>Hasil:</h2>
+    <output id="output" data-empty="teks tersamar..."></output>
+  </section>
+  <div class="found"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-4M12 20v-9M19 20V5"/></svg><span>Terdeteksi: <b id="count">0 nama, 0 telepon, 0 NIM</b></span></div>
+  <div class="actions">
+    <button id="copy" class="outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>SALIN</button>
+    <button id="share" class="green"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 10.500 6.800-4M8.600 13.500l6.800 4"/></svg>BAGIKAN</button>
+  </div>
+  <div class="note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.100"/></svg>Pemrosesan di perangkat ini saja</div>
+  <a class="more" href="tentang.html">Cara kerja</a>
+  <a class="more" href="uji.html">Hasil uji otomatis</a>
+</main>
+<script src="js/masking.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
