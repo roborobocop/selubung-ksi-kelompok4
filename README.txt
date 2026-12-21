@@ -33,13 +33,13 @@ Catatan penggunaan
 - Keterbatasan lengkap ada di halaman "Cara kerja".
 
 Anggota kelompok dan pembagian tugas
-- Ibrahim Nabil M (24082010181): pengembangan aplikasi dan pengujian
-- Devano Varel Mareno (24082010264): (isi tugas)
+- Ibrahim Nabil M (24082010181): perancangan, pengembangan aplikasi, laporan, dan repositori; menjelaskan tujuan dan cara kerja sistem
+- Devano Varel Mareno (24082010264): pengujian dan pencatatan hasil; menjelaskan aturan deteksi dan memandu pengujian saat demo
 
 Penggunaan AI
-- Alat: Claude (Anthropic)
-- Bagian yang dibantu: penulisan kode penyamaran (js/masking.js), antarmuka (index.html, js/app.js, css/style.css), halaman uji otomatis (uji.html, js/uji.js), dan teks README
-- Cara memeriksa: hasil dijalankan lewat 16 kasus uji otomatis di uji.html dan dicoba langsung di browser; pola regex dan teks dibaca ulang oleh anggota kelompok
-- Link prompt: (isi)
+- Alat: Claude (Anthropic).
+- Bagian yang dibantu: Kelompok menentukan topik, memilih platform web (Selubung), menetapkan fitur dan batasan, serta menyusun latar belakang dan sumbernya sendiri. Claude digunakan sebagai asisten untuk menyusun draf kode penyamaran (`js/masking.js`), antarmuka (`index.html`, `js/app.js`, `css/style.css`),serta memberikan saran perbaikan terhadap prototipe.
+- Cara memeriksa: Setiap versi prototipe dijalankan dan diuji langsung di peramban. Hasil serta kekurangannya dilaporkan kembali kepada Claude untuk diperbaiki melalui beberapa putaran revisi. Kelompok memilih versi final, menjalankan 16 kasus uji di `uji.html`, membuka sendiri sumber latar belakang (Detik, Katadata, dan UU PDP), serta mencocokkan isinya.
+- Link prompt: https://claude.ai/share/39508546-24cc-4e53-8290-cc399b931222
 
 Link GitHub: https://github.com/roborobocop/selubung-ksi-kelompok4
